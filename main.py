@@ -24,7 +24,7 @@ app.add_middleware(
 
 # Load trained model
 model = joblib.load(
-    "saved_models/random_forest_model.pkl"
+    "random_forest_model.pkl"
 )
 
 
