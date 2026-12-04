@@ -12,9 +12,11 @@ app = FastAPI(
     version="1.0"
 )
 
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://usa.ordertrackingbpo.com",
         "http://localhost:3000"
     ],
     allow_credentials=True,
@@ -23,9 +25,7 @@ app.add_middleware(
 )
 
 # Load trained model
-model = joblib.load(
-    "random_forest_model.pkl"
-)
+model = joblib.load("random_forest_model.pkl")
 
 
 # Define property input fields
@@ -62,10 +62,8 @@ def home():
 @app.post("/predict")
 def predict_price(property: PropertyInput):
 
-    # Convert input into DataFrame
     input_data = pd.DataFrame([property.model_dump()])
 
-    # Predict property price
     prediction = model.predict(input_data)[0]
 
     return {
